@@ -1,0 +1,3 @@
+test/gen/
+__debug_bin*
+protoc-gen-protoauth

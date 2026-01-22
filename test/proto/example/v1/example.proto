@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package example.v1;
+
+import "protoauth/auth_options.proto";
+
+option go_package = "test/gen/example/v1;pbexample";
+
+service GreeterService {
+  rpc SayHello(SayHelloRequest) returns (SayHelloResponse) {
+    option (auth.method) = {
+      authenticated: {
+        roles: [
+          "user",
+          "admin"
+        ]
+      }
+    };
+  }
+}
+
+message SayHelloRequest {
+  string name = 1;
+}
+
+message SayHelloResponse {
+  string message = 1;
+}

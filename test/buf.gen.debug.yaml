@@ -1,0 +1,25 @@
+version: v2
+
+clean: true
+
+plugins:
+  # Generate Go code
+  - local: protoc-gen-go
+    out: gen
+    opt: paths=source_relative
+  # Generate gRPC code
+  - local: protoc-gen-go-grpc
+    out: gen
+    opt: paths=source_relative
+  # Generate Connect-RPC code
+  - local: protoc-gen-connect-go
+    out: gen
+    opt: paths=source_relative
+  # Call our custom plugin in DEBUG mode
+  - local: ./debug-protoauth.sh
+    out: gen
+    opt: paths=source_relative
+
+# Only generate code for the test/proto module
+inputs:
+  - directory: proto

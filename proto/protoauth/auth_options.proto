@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package auth;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/paulheg/protoauth/gen/protoauth;pbprotoauth";
+
+message PublicAccess {}
+
+message AuthenticatedAccess {
+  // Required roles (user must have at least one)
+  repeated string roles = 1;
+}
+
+// Message-level (RPC) authorization metadata
+message RpcAuth {
+  oneof policy {
+    PublicAccess public = 1;
+    AuthenticatedAccess authenticated = 2;
+  }
+}
+
+// Extend standard descriptor options
+extend google.protobuf.ServiceOptions {
+  RpcAuth service = 50000;
+}
+
+extend google.protobuf.MethodOptions {
+  RpcAuth method = 50001;
+}
